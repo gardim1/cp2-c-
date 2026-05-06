@@ -1,0 +1,99 @@
+@startuml diagrama-classes-banco-digital
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+hide circle
+
+title Banco Digital — Diagrama de Classes
+
+' ============== CLIENTE ==============
+abstract class Cliente {
+  +Id : int
+  +Nome : string
+  +Email : string
+  +Telefone : string
+  +CriadoEm : DateTime
+  +AgenciaId : int
+  +TipoCliente : string {abstract}
+}
+
+class PessoaFisica {
+  +Cpf : string
+  +DataNascimento : DateTime
+  +RendaMensal : decimal
+}
+
+class PessoaJuridica {
+  +Cnpj : string
+  +RazaoSocial : string
+  +FaturamentoMensal : decimal
+}
+
+Cliente <|-- PessoaFisica
+Cliente <|-- PessoaJuridica
+
+' ============== AGENCIA ==============
+class Agencia {
+  +Id : int
+  +Numero : string
+  +Nome : string
+  +Endereco : string
+}
+
+Agencia "1" -- "0..*" Cliente : possui
+
+' ============== PRODUTO ==============
+abstract class Produto {
+  +Id : int
+  +Nome : string
+  +Descricao : string
+  +Ativo : bool
+  +TipoProduto : string {abstract}
+}
+
+class MaquinaDeCartao {
+  +TaxaMdrDebito : decimal
+  +TaxaMdrCredito : decimal
+  +AluguelMensal : decimal
+}
+
+class ReceberSalario {
+  +CnpjEmpregadora : string
+  +SalarioBruto : decimal
+}
+
+class Emprestimo {
+  +TaxaJurosMensal : decimal
+  +PrazoMaximoMeses : int
+  +LimiteMaximo : decimal
+}
+
+Produto <|-- MaquinaDeCartao
+Produto <|-- ReceberSalario
+Produto <|-- Emprestimo
+
+' ============== CONTRATACAO ==============
+class Contratacao {
+  +Id : int
+  +ValorSolicitado : decimal
+  +PrazoMeses : int?
+  +Status : StatusContratacao
+  +Mensagem : string?
+  +ScoreCalculado : int?
+  +TaxaAplicada : decimal?
+  +SolicitadaEm : DateTime
+  +ProcessadaEm : DateTime?
+}
+
+enum StatusContratacao {
+  Pendente
+  EmAnalise
+  Aprovada
+  Reprovada
+  Falhou
+}
+
+Cliente "1" -- "0..*" Contratacao : solicita
+Produto "1" -- "0..*" Contratacao : referencia
+Contratacao --> StatusContratacao
+
+@enduml

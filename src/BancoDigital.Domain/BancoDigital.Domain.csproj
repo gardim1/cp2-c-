@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BancoDigital.Domain</RootNamespace>
+    <AssemblyName>BancoDigital.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>
