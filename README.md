@@ -322,7 +322,9 @@ Roteiro para gerar a evidência:
 5. Aguardar 1–2 segundos (worker processa).
 6. `GET /api/contratacoes/{id}` → status `Aprovada`, score ≥ 700, taxa < 2,5%.
 
-> Salvar screenshot do Swagger em `docs/print-swagger.png`.
+<img width="1600" height="1100" alt="01-swagger-ui" src="https://github.com/user-attachments/assets/55d1ae14-c6c8-4568-8518-b214afe01ed3" />
+<img width="1200" height="950" alt="02-contratacao-aprovada" src="https://github.com/user-attachments/assets/c6637ecd-21f9-4c6a-9f65-dd88fe02359c" />
+
 
 ---
 
@@ -331,3 +333,7 @@ Roteiro para gerar a evidência:
 - `docs/diagrama-classes.drawio` — diagrama UML editável.
 - `docs/diagrama-classes.puml` — fonte PlantUML.
 - `ContratacaoBackgroundConsumer` (em `BancoDigital.Infrastructure/Messaging`) — consumer da fila rodando como `BackgroundService` dentro da API.
+
+# draw.io:
+<img width="1511" height="637" alt="drawProntoCP2" src="https://github.com/user-attachments/assets/d8e357ec-d700-4b92-9552-09ed0ae279eb" />
+
